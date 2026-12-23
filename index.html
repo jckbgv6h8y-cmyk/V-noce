@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Vánoční vzpomínky</title>
+  <style>
+    :root { --bg: #111315; --card: #1b1f24; --text: #f3f5f7; --muted: #a8b0b8; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); padding: 24px 16px 48px;
+    }
+    header { max-width: 960px; margin: 0 auto 24px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    p { margin: 0; color: var(--muted); }
+    .grid {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+    }
+    .tile {
+      display: block; width: 100%; padding: 0; border: 0; background: var(--card);
+      border-radius: 10px; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3;
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    dialog {
+      border: 0; border-radius: 12px; padding: 0; background: #000; max-width: 95vw; max-height: 90vh;
+    }
+    dialog::backdrop { background: rgba(0,0,0,.85); }
+    dialog img { display: block; max-width: 95vw; max-height: 85vh; object-fit: contain; }
+    .close {
+      position: fixed; top: 14px; right: 14px; z-index: 2;
+      border: 0; border-radius: 999px; width: 40px; height: 40px; font-size: 22px;
+      background: rgba(255,255,255,.18); color: #fff; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vánoční galerie</h1>
+    <p>Kliknutím fotku zvětšíš</p>
+  </header>
+
+  <main class="grid" id="gallery"></main>
+
+  <dialog id="viewer">
+    <button class="close" id="closeBtn" aria-label="Zavřít">×</button>
+    <img id="viewerImg" alt="" />
+  </dialog>
+
+  <script>
+    const photos = [
+      "01.jpg.jpeg",
+      "02.jpg.jpeg"
+    ];
+
+    const gallery = document.getElementById("gallery");
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewerImg");
+
+    photos.forEach((src, i) => {
+      const btn = document.createElement("button");
+      btn.className = "tile";
+      btn.innerHTML = `<img src="${src}" loading="lazy" alt="Fotografie ${i + 1}">`;
+      btn.addEventListener("click", () => {
+        viewerImg.src = src;
+        viewer.showModal();
+      });
+      gallery.appendChild(btn);
+    });
+
+    document.getElementById("closeBtn").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
